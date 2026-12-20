@@ -1,0 +1,162 @@
+vast-ai { 
+    display: block;
+    font-size: min(11px, 2.3vw);
+    position: fixed;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow: scroll;
+    display: flex;
+    flex-direction: column;
+    --action-color: #007bff;
+    --action-color-hover: #0056b3;
+}
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1em;
+    font-weight: bold;
+}
+.user-info * {
+    font-size: 1.4em;
+}
+.user-credits {
+    color: #ccff5f;
+}
+
+*[loading] {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.verification-badge {
+    cursor: pointer;
+}
+
+.emb {
+    --border-color: #8a47fb;
+    padding: 0.3em 0.5em;
+    background: #3c3e3e;
+    color: #abb2bf;
+    border-radius: 2em;
+    border: 1px solid var(--border-color);
+}
+.time {
+    --border-color: #4046ff;
+}
+.reliability {
+    --border-color: hsl(calc(var(--reliability) * 120), 100%, 40%);
+}
+
+instance-icon[state="stopped"] {
+    border-color: rgb(255, 150, 129);
+}
+instance-icon:not([connected]) [name="execute"] {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: default;
+}
+instance-icon[state="connected"] {
+    border-color: rgb(165, 255, 165);
+}
+
+
+instance-icon, offer-icon {
+    border: 1px solid #0d0f12;
+    border-radius: 1.5em;
+    padding: .75em;
+    background: #1a1d22;
+    gap:.75em;
+    display: flex;
+}
+instance-icon {
+    flex-direction: column;
+}
+instance-icon > .icons {
+    font-size: 1.25em;
+}
+
+.details {
+    width: 100%;
+}
+
+offer-icon {
+    align-items: stretch;
+    justify-content: space-between;
+}
+vast-ai > offer-list.instances {
+    max-height: 30%;
+    overflow: scroll;
+}
+
+vast-ai > offer-list.offers {
+    height: 100%;
+    overflow: scroll;
+}
+
+instance-list, offer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 1em;
+}
+
+
+.spacer {
+    height: 1px;
+    background: #f0700d;
+}
+
+.t-icon, .btn {
+    padding: 0.5em 1em;
+    background-color: var(--action-color);
+    color: white;
+    border: none;
+    border-radius: 0.75em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+.btn {
+    cursor: pointer;
+}
+.btn:hover {
+    background-color: var(--action-color-hover);
+}
+.btn.i-btn {
+    padding: 0.4em;
+}
+.row {
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+    align-items: center;
+}
+.row-stretch {
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+    align-items: stretch;
+}
+.row-space {
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+    align-items: center;
+    justify-content: space-between;
+}
+.align-right {
+    text-align: right;
+}
+.col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+}

@@ -1,0 +1,72 @@
+{
+  "name": "vastai",
+  "publisher": "GabrielLTRalph",
+  "displayName": "VastAI",
+  "description": "run git repo's using vast ai servers",
+  "version": "0.0.1",
+  "type": "module",
+  "engines": {
+    "vscode": "^1.79.2"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "*"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vastAiViewContainer",
+          "title": "Vast.ai",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "vastAiViewContainer": [
+        {
+          "icon": "media/icon.svg",
+          "id": "vastAiSidebar",
+          "name": "Manager",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "VastAI Configuration",
+      "properties": {
+        "VastAI.API Key": {
+          "type": "string",
+          "default": null,
+          "description": "This key can be obtained from vast.ai and must be set to use the extension."
+        }
+       
+      }
+    }
+  },
+
+  "categories": [
+    "Other"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.79.2",
+    "@vscode/test-cli": "^0.0.4",
+    "@vscode/test-electron": "^2.3.9",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "resources": [
+    "src/**",
+    "media/**"
+  ],
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}
