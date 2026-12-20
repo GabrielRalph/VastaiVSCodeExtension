@@ -148,7 +148,7 @@ The image must have `git` installed, because the run workflow uses Git on the se
 
 ## Running your repo on an instance
 
-When an instance shows as `connected`, click its GitHub button. The extension opens a terminal named after the instance (for example `CN - RTX 4090 [12345678]`) and runs [src/main.sh](src/main.sh), which:
+When an instance shows as `connected`, click its GitHub button. The extension opens a terminal named after the instance (for example `CN - RTX 4090 [12345678]`) and runs `src/main.sh`, which:
 
 1. Loads `~/.ssh/id_rsa` into `ssh-agent` and checks the SSH connection.
 2. On first run, creates a bare repo at `/workspace/<repo-name>` on the server and adds it locally as a remote called `Server`.
@@ -236,7 +236,7 @@ The webview cannot reach the Vast.ai API directly. It sends `vastAPICall` messag
 
 - **API key changes need a reload.** If the key is missing at startup, the panel shows an error and stays empty until you set the key and reload.
 - **Fixed SSH key path.** The run script always uses `~/.ssh/id_rsa`.
-- **Hard-coded Git identity on the server.** The first run sets a fixed global `user.name` and `user.email` on the server (in [src/main.sh](src/main.sh)), so commits made there carry that identity. Edit the script to use your own.
+- **Hard-coded Git identity on the server.** The first run sets a fixed global `user.name` and `user.email` on the server (in `src/main.sh`), so commits made there carry that identity. Edit the script to use your own.
 - **Only the first workspace folder** is used to find `vastai.config.json` and `onstart` files.
 - **Branch name is `main`.** `merge-server` assumes your main branch is called `main`.
 - **Always active.** The extension activates on VS Code startup (`"activationEvents": ["*"]`).
